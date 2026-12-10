@@ -154,25 +154,25 @@ The token is taken from `x_radar/.env`. Check that `/usr/bin/python3` is 3.11+, 
   list2 = only posts that do not pass list1. No new posts: nothing is sent.
 - The best by sort order (list1 by ×, list2 by views) within the limits; the rest are not marked and may go out later.
 - Telegram limits: pause ≥1.1 s between messages; for a chat with a negative id (and a non-numeric one, e.g. `@channel`) ≥3.1 s (≤20/min);
-  text ≤4096, splitting only between entries (a section heading is never separated from its first entry), later messages carry "(продолжение 2/3)" (Russian for "continued 2/3"; this is the literal runtime string).
+  text ≤4096, splitting only between entries (a section heading is never separated from its first entry), later messages carry "(continued 2/3)".
   429: wait `retry_after`+1 s, retry once; a second 429 or any other error: stop, unsent posts are not marked.
   A post is marked in `notified` only after ok=true for the message containing that entry.
 - parse_mode=HTML, user text is escaped, link previews are disabled (`link_preview_options.is_disabled`). Heading time: Europe/Warsaw.
 
-Example digest (number formatting `fmt_num`: 542 / 8,9k / 1,2M; × with one decimal if not an integer). This is the literal runtime output, so the Russian strings and decimal commas are unchanged ("постов" = posts, "просмотров" = views, "видео" = video):
+Example digest (number formatting `fmt_num`: 542 / 8.9k / 1.2M; × with one decimal if not an integer):
 
     XRadar 19.10 · 14:00
 
-    📈 Nvidia · 125k постов
-    1. @gpu_nerd · 3k → 100k (×33,3)
+    📈 Nvidia · 125k posts
+    1. @gpu_nerd · 3k → 100k (×33.3)
     hook (italic): first line of the post up to 120 characters, without t.co
-    🎬 видео · ❤️ 5,4k · 🔖 2,1k
+    🎬 video · ❤️ 5.4k · 🔖 2.1k
     https://x.com/gpu_nerd/status/1003
 
-    🔥 Начинает залетать
-    1. @bigtech · 180k просмотров · 🔖 3,7k
+    🔥 Starting to take off
+    1. @bigtech · 180k views · 🔖 3.7k
     hook
-    🎬 видео · https://x.com/bigtech/status/1004
+    🎬 video · https://x.com/bigtech/status/1004
 
 ## Assumptions
 - A post found in several topics/niches is stored with the topic of first discovery.

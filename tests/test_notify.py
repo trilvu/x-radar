@@ -112,13 +112,13 @@ class Format(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(len(p.calls), 2)  # list2 goes in its own message
         text = p.calls[0][2]["text"]
-        self.assertTrue(text.startswith("<b>XRadar 19.10</b>\n\n📈 <b>Nvidia</b> · 125k постов\n"))
-        self.assertIn("1. @alice · 542 → 8,9k (×16)\n<i>Hook line</i>\n🎬 видео · ❤️ 1,2k · 🔖 340\n"
+        self.assertTrue(text.startswith("<b>XRadar 19.10</b>\n\n📈 <b>Nvidia</b> · 125k posts\n"))
+        self.assertIn("1. @alice · 542 → 8.9k (×16)\n<i>Hook line</i>\n🎬 video · ❤️ 1.2k · 🔖 340\n"
                       "https://x.com/alice/status/1", text)
-        self.assertNotIn("Начинает залетать", text)
+        self.assertNotIn("Starting to take off", text)
         text = p.calls[1][2]["text"]
-        self.assertIn("🔥 <b>Начинает залетать · Nvidia</b>\n1. @bob · 128k просмотров · 🔖 3,7k\n<i>Hook line</i>\n"
-                      "🖼 фото · https://x.com/bob/status/2", text)
+        self.assertIn("🔥 <b>Starting to take off · Nvidia</b>\n1. @bob · 128k views · 🔖 3.7k\n<i>Hook line</i>\n"
+                      "🖼 photo · https://x.com/bob/status/2", text)
         pl = p.calls[0][2]
         self.assertEqual(pl["parse_mode"], "HTML")
         self.assertTrue(pl["link_preview_options"]["is_disabled"])
@@ -157,7 +157,7 @@ class Splitting(unittest.TestCase):
             if i == 1:
                 self.assertTrue(text.startswith("<b>XRadar"))
             else:
-                self.assertTrue(text.startswith(("(продолжение)\n\n", "📈 <b>T")))
+                self.assertTrue(text.startswith(("(continued)\n\n", "📈 <b>T")))
                 self.assertNotIn("XRadar", text)
         self.assertEqual(total, 60)
 
@@ -294,7 +294,7 @@ class Sending(unittest.TestCase):
         run_notify(db, p, clock)
         text = p.calls[0][2]["text"]
         self.assertEqual(text.count("status/1"), 1)
-        self.assertNotIn("Начинает залетать", text)
+        self.assertNotIn("Starting to take off", text)
         self.assertEqual(db.execute("SELECT list FROM notified").fetchone()[0], "list1")
 
     def test_empty_run_zero_requests(self):

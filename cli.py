@@ -583,7 +583,7 @@ def cmd_tg_test(args, creds=None, poster=tg.http_post, sleep=time.sleep, clock=t
     for cid in tg.chat_ids(chat):
         sender = tg.Sender(token, cid, poster=poster, sleep=sleep, clock=clock, log=lambda m: print(tg.tg_scrub(m, token)))
         try:
-            sender.send("<b>XRadar</b> · тест связи: бот подключён")
+            sender.send("<b>XRadar</b> · connection test: the bot is connected")
             print("tg-test: message sent to %s." % cid)
         except tg.TgStop as e:
             print("tg-test failed for %s: %s" % (cid, tg.tg_scrub(e, token)))

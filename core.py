@@ -600,11 +600,11 @@ def fmt_num(n):
     if n < 1_000_000:
         v = round(n / 1000, 1) if n < 100_000 else round(n / 1000)
         if v < 1000:
-            s = ("%.1f" % v).replace(".", ",") if n < 100_000 else str(int(v))
-            return s.replace(",0", "") + "k"
+            s = ("%.1f" % v) if n < 100_000 else str(int(v))
+            return s.replace(".0", "") + "k"
         n = 1_000_000
     v = round(n / 1_000_000, 1)
-    return ("%.1f" % v).replace(".", ",").replace(",0", "") + "M"
+    return ("%.1f" % v).replace(".0", "") + "M"
 
 
 def fmt_ratio(r):
@@ -646,7 +646,7 @@ def render_digest(l1, l2, cfg, now, summary=None, counts=None):
         out.append("## " + title)
         out.append("")
         if not rows:
-            out.append("_пусто_")
+            out.append("_empty_")
             out.append("")
             return
         for i, r in enumerate(rows, 1):
@@ -657,7 +657,7 @@ def render_digest(l1, l2, cfg, now, summary=None, counts=None):
         out.append("## " + title)
         out.append("")
         if not lst:
-            out.append("_пусто_")
+            out.append("_empty_")
             out.append("")
             return
         for tp in topic_order(lst):
@@ -666,17 +666,17 @@ def render_digest(l1, l2, cfg, now, summary=None, counts=None):
                 continue
             head = names.get(tp, tp)
             if counts.get(tp) is not None:
-                head += " (%s постов)" % fmt_num(counts[tp])
+                head += " (%s posts)" % fmt_num(counts[tp])
             out.append("### " + head)
             for i, r in enumerate(rows, 1):
                 _row_lines(out, i, r, ratio_label)
             out.append("")
 
     if summary is not None:
-        flat("Топ по × (все темы)", summary[0], True)
-        flat("Начинает залетать (все темы)", summary[1], False)
-    section("Список 1: залетели у малых аккаунтов, по темам", l1, True)
-    section("Список 2: начинает залетать, по темам", l2, False)
+        flat("Top by × (all topics)", summary[0], True)
+        flat("Starting to take off (all topics)", summary[1], False)
+    section("List 1: took off on small accounts, by topic", l1, True)
+    section("List 2: starting to take off, by topic", l2, False)
     return "\n".join(out)
 
 

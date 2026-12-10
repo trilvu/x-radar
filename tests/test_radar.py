@@ -94,7 +94,7 @@ class Parse(unittest.TestCase):
         p = c.search_params(CFG["niches"][0], CFG, NOW)
         self.assertEqual(p["start_time"], "2026-10-18T12:00:00Z")
         self.assertEqual((p["max_results"], p["sort_order"]), ("100", "recency"))
-        self.assertTrue(p["query"].endswith("lang:en -is:retweet -is:reply min_likes:50"))
+        self.assertTrue(p["query"].endswith("lang:en -is:retweet -is:reply min_likes:%d" % CFG["min_likes"]))
 
     def test_429(self):
         def g(url, token):
@@ -159,8 +159,8 @@ class Select(unittest.TestCase):
 
 class Fmt(unittest.TestCase):
     def test_nums(self):
-        cases = {542: "542", 999: "999", 1000: "1k", 8900: "8,9k", 12345: "12,3k", 99999: "100k",
-                 150000: "150k", 999999: "1M", 1200000: "1,2M", 3370000: "3,4M", 1000000: "1M"}
+        cases = {542: "542", 999: "999", 1000: "1k", 8900: "8.9k", 12345: "12.3k", 99999: "100k",
+                 150000: "150k", 999999: "1M", 1200000: "1.2M", 3370000: "3.4M", 1000000: "1M"}
         for n, s in cases.items():
             self.assertEqual(c.fmt_num(n), s, n)
 
@@ -176,7 +176,7 @@ class Fmt(unittest.TestCase):
         c.scan_niche(db, TOKEN, CFG["niches"][0], CFG, NOW, getter=fake_getter([PAGE1, PAGE2], calls))
         l1, l2 = c.select_lists(c.latest_rows(db), CFG, NOW)
         md = c.render_digest(l1, l2, CFG, NOW)
-        self.assertIn("1. @small · 900 → 9,5k (×10)", md)
+        self.assertIn("1. @small · 900 → 9.5k (×10)", md)
         self.assertIn("video · https://x.com/small/status/1", md)
         self.assertIn("@big · 2M → 100k", md)
         self.assertIn("### AI tools", md)
@@ -186,7 +186,7 @@ class Queries(unittest.TestCase):
     def test_all_niches_len(self):
         self.assertEqual(len(CFG["niches"]), 12)
         self.assertEqual({n["id"] for n in CFG["niches"] if n["enabled"]},
-                         {"ai_tools", "finance", "celebrity_money"})  # Andrey's decision 20.10.2026
+                         {"ai_tools"})  # production config.json: only ai_tools is enabled
         for n in CFG["niches"]:
             self.assertLessEqual(len(c.build_query(n, CFG)), 512, n["id"])
 
@@ -209,7 +209,7 @@ class Cli(unittest.TestCase):
                                now=NOW, db=db, token=TOKEN)
         self.assertEqual(rc, 0)
         self.assertIn("ai_tools", out)
-        self.assertIn("$0.010", out)  # config: 1 page per niche
+        self.assertIn("$0.015", out)  # config: max_pages_per_niche=3, so both pages are read (3 new posts)
         self.assertNotIn(TOKEN, out)
 
     def test_error_body_scrubbed(self):
@@ -344,7 +344,7 @@ class TrendBlocklist(unittest.TestCase):
 
 class TrendQuery(unittest.TestCase):
     def test_forms(self):
-        tail = " lang:en -is:retweet -is:reply min_likes:50"
+        tail = " lang:en -is:retweet -is:reply min_likes:%d" % CFG["min_likes"]
         self.assertEqual(c.build_trend_query("#Bitcoin", CFG), "#Bitcoin" + tail)
         self.assertEqual(c.build_trend_query("Messi", CFG), "Messi" + tail)
         self.assertEqual(c.build_trend_query("Champions League", CFG), '"Champions League"' + tail)
@@ -522,9 +522,9 @@ class TrendDigest(unittest.TestCase):
         self.assertEqual([r["id"] for r in top], ["3", "1", "2"])  # by ratio desc: 600, 200, 18
         self.assertEqual([r["id"] for r in rising], ["3"])
         md = c.render_digest(l1, l2, CFG, NOW, summary=(top, rising), counts=c.topic_counts(db))
-        self.assertLess(md.index("### Topic B (900 постов)"), md.index("### Topic A (100 постов)"))
-        self.assertIn("## Топ по × (все темы)", md)
-        self.assertIn("## Начинает залетать (все темы)", md)
+        self.assertLess(md.index("### Topic B (900 posts)"), md.index("### Topic A (100 posts)"))
+        self.assertIn("## Top by × (all topics)", md)
+        self.assertIn("## Starting to take off (all topics)", md)
         self.assertIn("[Topic B] Hook line 3", md)
 
     def test_summary_cap(self):
@@ -554,7 +554,8 @@ class OldDb(unittest.TestCase):
             db = c.open_db(p)
             r = c.latest_rows(db)
             self.assertEqual((r[0]["topic"], r[0]["source"], r[0]["niche"]), ("crypto", "niche", "crypto"))
-            c.open_db(p)  # idempotent
+            db.close()
+            c.open_db(p).close()  # idempotent
 
 
 if __name__ == "__main__":

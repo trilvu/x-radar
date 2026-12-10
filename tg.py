@@ -16,7 +16,7 @@ MSG_LIMIT = 4096
 PAUSE_CHAT = 1.1    # >= 1 s between messages to one chat
 PAUSE_GROUP = 3.1   # groups/channels: <= 20 messages per minute
 PAUSE_MARGIN = 0.01
-CONT_RESERVE = len("(продолжение 99/99)\n\n")
+CONT_RESERVE = len("(continued 99/99)\n\n")
 
 TG_DEFAULTS = {"max_messages_per_run": 20, "max_per_topic": 7, "max_list2": 10, "max_entries_per_run": 30}
 
@@ -232,7 +232,7 @@ def tg_hook(text, limit=120):
 
 
 def kind_label(mt):
-    return {"video": "🎬 видео", "photo": "🖼 фото"}.get(c.fmt_kind(mt), "📝 текст")
+    return {"video": "🎬 video", "photo": "🖼 photo"}.get(c.fmt_kind(mt), "📝 text")
 
 
 def entry_list1(n, r, niche=None):
@@ -250,7 +250,7 @@ def entry_list1(n, r, niche=None):
 
 
 def entry_list2(n, r):
-    lines = ["%d. @%s · %s просмотров · 🔖 %s" % (n, esc(r["username"] or "?"), c.fmt_num(r["impressions"]),
+    lines = ["%d. @%s · %s views · 🔖 %s" % (n, esc(r["username"] or "?"), c.fmt_num(r["impressions"]),
                                                   c.fmt_num(r["bookmarks"]))]
     h = tg_hook(r["text"])
     if h:
@@ -289,14 +289,14 @@ def build_units(l1, l2, cfg, counts):
     names = {n["id"]: n["name"] for n in cfg.get("niches", [])}
     units = []
     for lst, rows, title, entry in (("list1", l1, "📈 <b>%s</b>", entry_list1),
-                                    ("list2", l2, "🔥 <b>Начинает залетать · %s</b>", entry_list2)):
+                                    ("list2", l2, "🔥 <b>Starting to take off · %s</b>", entry_list2)):
         groups = {}
         for r in rows:  # rows are already sorted best-first
             groups.setdefault(r["topic"], []).append(r)
         for tp in groups:  # dict keeps first-seen order = order of each niche's best post
             head = title % esc(names.get(tp, tp))
             if lst == "list1" and counts.get(tp) is not None:
-                head += " · %s постов" % c.fmt_num(counts[tp])
+                head += " · %s posts" % c.fmt_num(counts[tp])
             for i, r in enumerate(groups[tp], 1):
                 body = entry(i, r)
                 units.append({"text": (head + "\n" + body) if i == 1 else body, "post_id": r["id"],
@@ -327,7 +327,7 @@ def pack(units, header):
 
 def render(msgs, header):
     """-> [(text, units)]; first message carries the issue header, a message that continues the previous
-    section starts with '(продолжение)', others start straight with their section header."""
+    section starts with '(continued)', others start straight with their section header."""
     out = []
     prev = None
     for i, us in enumerate(msgs):
@@ -335,7 +335,7 @@ def render(msgs, header):
         if i == 0:
             body = header + "\n\n" + body
         elif prev is not None and us[0].get("section") == prev:
-            body = "(продолжение)\n\n" + body
+            body = "(continued)\n\n" + body
         out.append((body, us))
         prev = us[-1].get("section")
     return out
