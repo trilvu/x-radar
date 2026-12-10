@@ -608,7 +608,7 @@ def fmt_num(n):
 
 
 def fmt_ratio(r):
-    return str(int(r))  # целое, как в X Radar: ×16, ×424
+    return str(int(r))  # integer, as in X Radar: ×16, ×424
 
 
 def hook(text, limit=120):

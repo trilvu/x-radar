@@ -13,7 +13,7 @@
     <string>--no-trends</string>
   </array>
   <key>WorkingDirectory</key><string>/Users/USER/work_folder_claude</string>
-  <!-- раз в день, 16:00 по часам Mac (Варшава) -->
+  <!-- once a day, 16:00 Mac time (Warsaw) -->
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>/Users/USER/work_folder_claude/x_radar/launchd/run.log</string>

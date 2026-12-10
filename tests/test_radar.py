@@ -13,7 +13,7 @@ from x_radar import cli
 NOW = datetime(2026, 10, 19, 12, 0, 0, tzinfo=timezone.utc)
 TOKEN = "SECRET_TOKEN_abc123XYZ"
 CFG = c.load_config()
-# тесты не зависят от боевых значений config.json
+# tests do not depend on the production values of config.json
 CFG.update(max_pages_per_niche=5, niche_sort_order="recency")
 CFG["list1"] = dict(CFG["list1"], min_followers=0)  # tests own thresholds; live config may differ
 
