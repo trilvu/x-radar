@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.xradar</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3.11</string>
+    <string>-m</string>
+    <string>x_radar</string>
+    <string>run</string>
+    <string>--niches</string>
+    <string>--no-trends</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/USER/work_folder_claude</string>
+  <!-- раз в день, 16:00 по часам Mac (Варшава) -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/Users/USER/work_folder_claude/x_radar/launchd/run.log</string>
+  <key>StandardErrorPath</key><string>/Users/USER/work_folder_claude/x_radar/launchd/run.log</string>
+</dict>
+</plist>

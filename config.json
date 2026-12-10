@@ -1,0 +1,161 @@
+{
+  "min_likes": 20,
+  "lang": "en",
+  "max_pages_per_niche": 3,
+  "niche_sort_order": "relevancy",
+  "daily_post_read_cap": 20000,
+  "list1": {
+    "min_followers": 15,
+    "max_followers": 5000,
+    "min_views": 5000,
+    "min_ratio": 10,
+    "max_age_hours": 24,
+    "top_n_per_topic": 7
+  },
+  "list2": {
+    "min_views": 50000,
+    "max_age_hours": 24,
+    "top_n": 7
+  },
+  "run_post_read_cap": 1000,
+  "summary_top_n": 20,
+  "telegram": {
+    "max_messages_per_run": 20,
+    "max_per_topic": 7,
+    "max_list2": 10,
+    "max_entries_per_run": 30
+  },
+  "trends": {
+    "woeids": [
+      23424977,
+      1
+    ],
+    "max_trends": 30,
+    "use_top_n": 10,
+    "refresh_minutes": 60,
+    "max_results_per_trend": 20,
+    "max_pages_per_trend": 1,
+    "sort_order": "relevancy",
+    "blocklist": [
+      "Trump",
+      "Biden",
+      "=Harris",
+      "Kamala",
+      "=Vance",
+      "Obama",
+      "Pelosi",
+      "election",
+      "senate",
+      "congress",
+      "democrat",
+      "republican",
+      "=GOP",
+      "=MAGA",
+      "White House",
+      "Supreme Court",
+      "Putin",
+      "Zelensky",
+      "Kremlin",
+      "Netanyahu",
+      "Gaza",
+      "Israel",
+      "Hamas",
+      "Hezbollah",
+      "Ukraine",
+      "impeach",
+      "ballot",
+      "governor",
+      "president",
+      "prime minister",
+      "=minister",
+      "parliament",
+      "tariff",
+      "immigration",
+      "=ICE",
+      "deportation",
+      "protest",
+      "Starmer",
+      "Macron",
+      "referendum",
+      "voting",
+      "DeSantis",
+      "Newsom",
+      "senator"
+    ]
+  },
+  "niches": [
+    {
+      "id": "ai_tools",
+      "name": "AI tools",
+      "keywords": "\"Claude Code\" OR Codex OR Cursor OR \"AI agent\" OR \"AI agents\" OR Opus OR ChatGPT OR Gemini OR \"vibe coding\" OR MCP",
+      "enabled": true,
+      "list1_min_views": 2000
+    },
+    {
+      "id": "ai_creatives",
+      "name": "AI creatives",
+      "keywords": "\"Grok Imagine\" OR Sora OR Veo OR Midjourney OR \"AI video\" OR \"AI art\" OR Kling OR Runway OR \"AI generated\"",
+      "enabled": false
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "keywords": "stocks OR investing OR Buffett OR \"hedge fund\" OR \"S&P 500\" OR dividend OR \"Wall Street\" OR billionaire OR \"index fund\"",
+      "enabled": false
+    },
+    {
+      "id": "celebrity_money",
+      "name": "Celebrity money",
+      "keywords": "(\"net worth\" OR million OR billion OR broke OR bankrupt OR mansion OR salary OR paid OR royalties OR fortune OR \"highest paid\" OR divorce OR lawsuit) (rapper OR singer OR actor OR actress OR celebrity OR Hollywood OR NBA OR NFL OR athlete OR boxer OR YouTuber OR influencer OR \"reality star\" OR Kardashian) -Trump -Musk -election -Congress",
+      "enabled": false
+    },
+    {
+      "id": "crypto",
+      "name": "Crypto",
+      "keywords": "bitcoin OR memecoin OR solana OR onchain OR ethereum OR crypto OR stablecoin OR airdrop OR \"on-chain\"",
+      "enabled": false
+    },
+    {
+      "id": "science_education",
+      "name": "Science & education",
+      "keywords": "scientists OR professor OR physics OR \"study finds\" OR researchers OR university OR \"Nobel Prize\" OR mathematics OR astronomy",
+      "enabled": false
+    },
+    {
+      "id": "business_startups",
+      "name": "Business & startups",
+      "keywords": "founder OR startup OR revenue OR \"Y Combinator\" OR YC OR bootstrapped OR \"raised seed\" OR ARR OR \"solo founder\"",
+      "enabled": false
+    },
+    {
+      "id": "tech_gadgets",
+      "name": "Tech & gadgets",
+      "keywords": "iPhone OR gadget OR Tesla OR chip OR Nvidia OR robot OR smartphone OR \"Apple Vision\" OR drone",
+      "enabled": false
+    },
+    {
+      "id": "history_facts",
+      "name": "History & facts",
+      "keywords": "history OR ancient OR \"in the 1900s\" OR \"in 1900\" OR \"World War\" OR empire OR archaeologists OR \"years ago\" OR medieval",
+      "enabled": false
+    },
+    {
+      "id": "health_fitness",
+      "name": "Health & fitness",
+      "keywords": "fitness OR workout OR longevity OR habits OR protein OR sleep OR \"strength training\" OR \"gym\" OR metabolism",
+      "enabled": false
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "keywords": "NBA OR NFL OR UFC OR soccer OR Messi OR Ronaldo OR \"Premier League\" OR \"Champions League\" OR Olympics OR \"Formula 1\"",
+      "enabled": false
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "keywords": "gaming OR PlayStation OR Xbox OR Nintendo OR Steam OR \"GTA 6\" OR Minecraft OR Fortnite OR \"Elden Ring\" OR speedrun",
+      "enabled": false
+    }
+  ]
+}
