@@ -2,6 +2,62 @@
 
 Python 3.11, stdlib only. The network is used only by the commands `scan` (without --dry-run), `check-ids`, `notify` (without --dry-run), `tg-setup`, `tg-test`, `run`.
 
+## Setup: what to put where
+
+### 1. Requirements
+- Python **3.11+** (stdlib only, nothing to `pip install`). On Windows also run `pip install tzdata` (needed for the Europe/Warsaw time zone) and set `PYTHONUTF8=1` (otherwise printing emoji to the console fails).
+- An X API **Bearer token** (X Developer Portal → your app → Keys and tokens → Bearer Token). Reads are paid: see "Spend" below.
+- A Telegram bot token from [@BotFather](https://t.me/BotFather) (`/newbot`).
+
+### 2. Get the code into a folder named `x_radar`
+The code is a Python package and is imported as `x_radar`, so the folder **must** be called `x_radar` (the repo name `x-radar` will not work):
+
+    mkdir xr && cd xr
+    git clone https://github.com/trilvu/x-radar.git x_radar
+
+All commands below are run from the parent folder (`xr` here), not from inside `x_radar`.
+
+### 3. Create `x_radar/.env`
+    cp x_radar/.env.example x_radar/.env
+
+Fill in three lines (no quotes, no spaces around `=`):
+
+| Key | Where to get it | Example |
+|---|---|---|
+| `X_BEARER_TOKEN` | X Developer Portal → Keys and tokens → Bearer Token | `X_BEARER_TOKEN=AAAA...` |
+| `TELEGRAM_BOT_TOKEN` | @BotFather after `/newbot` | `TELEGRAM_BOT_TOKEN=123456789:AA...` |
+| `TELEGRAM_CHAT_ID` | step 4 below | `TELEGRAM_CHAT_ID=123456789` or `123456789,-1001234567890` |
+
+On a server: `chmod 600 x_radar/.env`. Never commit `.env` (it is in `.gitignore`). Environment variables with the same names override the file.
+
+### 4. Find `TELEGRAM_CHAT_ID`
+1. Open your bot in Telegram and press **/start** (for a group or channel: add the bot and post any message there).
+2. Run `python3 -m x_radar tg-setup`. It prints `chat_id`, type and name of every chat that wrote to the bot.
+3. Copy the id into `.env` as `TELEGRAM_CHAT_ID`. Several chats: comma-separated, the first one is the primary (see "Key").
+4. Check: `python3 -m x_radar tg-test` must deliver a test message to every chat.
+
+### 5. Choose what to scan (`x_radar/config.json`)
+- **Niches** (what production uses): `niches[]`, each with `id`, `name`, `keywords` (an X search query, ≤ 512 chars together with the filters) and `enabled`. Currently only `ai_tools` has `"enabled": true`.
+- **Trends**: `trends.woeids` (regions, `1` = worldwide, `23424977` = USA), `use_top_n`, `blocklist`.
+- **Thresholds**: `list1` (small accounts that took off: followers between `min_followers` and `max_followers`, at least `min_views`, views/followers ≥ `min_ratio`), `list2` (any account with ≥ `min_views`), both no older than `max_age_hours`. A niche may override `list1_min_views`.
+- **Money caps**: `daily_post_read_cap`, `run_post_read_cap`. Keep them; they stop a run before it overspends.
+- **Telegram volume**: `telegram.max_messages_per_run`, `max_per_topic`, `max_list2`, `max_entries_per_run`.
+
+### 6. Check without spending money
+    python3 -m x_radar scan --dry-run
+    python3 -m x_radar notify --dry-run --fixture x_radar/tests/fixtures/notify_sample.json
+
+Both work offline and send nothing.
+
+### 7. First real run
+    python3 -m x_radar run --niches --no-trends    # same as production: enabled niches only, then Telegram
+    python3 -m x_radar cost                        # what it cost
+
+Each real run spends X API money (up to ~$5 with the default caps) and posts to the bot.
+
+### 8. Run daily
+Start `server/scheduler.py` as a long-lived process (it runs the command above once a day at 16:00 Europe/Warsaw, catches up until 19:00, max 2 attempts a day). On Linux use a systemd unit, see "Production run on the server" and `server/CODEX_SYSTEMD_PROMPT.md`; replace the paths `/home/fisher/x_radar_app` with yours. Files created at runtime and never to be copied over: `.env`, `x_radar.db` (history of sent posts), `server/state.json`, `server/scheduler.log`.
+
 ## Key
 Copy `.env.example` to `.env` and put `X_BEARER_TOKEN=...` in it (or export the environment variable).
 `.env` and `*.db` are in `.gitignore`. The token is never printed and is stripped from error texts.
@@ -48,8 +104,8 @@ An item prefixed with `=` is a whole word, with no letters immediately before/af
 To allow a topic, remove the word; to forbid one, add a line. Config edits apply from the next `scan`
 (the trend cache stores the raw list, the filter is applied on every run).
 
-## Niches (optional, disabled by default)
-The `niches` block is kept, all with `"enabled": false`, keywords unchanged (**draft, pending approval**).
+## Niches
+Production scans niches only (`run --niches --no-trends`); at the moment only `ai_tools` is enabled.
 To enable permanently: set `"enabled": true` on the needed niches and run `scan --niches`. One-off: `scan --niche id`.
 Niches run in addition to trends (disable trends with `--no-trends`). Niche query: `(<keywords>) lang:en -is:retweet -is:reply min_likes:20`, ≤ 512.
 
